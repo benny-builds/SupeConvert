@@ -6,7 +6,6 @@ import {
   FileImage,
   Plus,
   FolderPlus,
-  X,
   LayoutGrid,
   List,
   CheckCircle2,
