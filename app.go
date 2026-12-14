@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"image"
 	_ "image/gif"
 	"image/jpeg"
 	"image/png"
@@ -219,13 +220,20 @@ func (a *App) GetActions() ([]ActionDTO, error) {
 
 // GetThumbnailPreview generates base64 data URI of image processed up to action index (-1 for original)
 func (a *App) GetThumbnailPreview(filePath string, actionUpToIndex int, disabledIndices []int) (string, error) {
-	img, err := imaging.Open(filePath, imaging.AutoOrientation(true))
+	var img image.Image
+	var err error
+	if engine.IsSVG(filePath) {
+		img, err = engine.DecodeSVG(filePath, 800, 800)
+	} else {
+		img, err = imaging.Open(filePath, imaging.AutoOrientation(true))
+		if err == nil {
+			// Downscale for fast UI preview (max 800px)
+			img = imaging.Fit(img, 800, 800, imaging.Lanczos)
+		}
+	}
 	if err != nil {
 		return "", fmt.Errorf("failed to open image: %w", err)
 	}
-
-	// Downscale for fast UI preview (max 800px)
-	img = imaging.Fit(img, 800, 800, imaging.Lanczos)
 
 	a.mu.Lock()
 	actionsToApply := a.pipeline.Actions

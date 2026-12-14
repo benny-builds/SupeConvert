@@ -160,7 +160,13 @@ func (bp *BatchProcessor) Run(config BatchConfig) error {
 }
 
 func (bp *BatchProcessor) processSingleFile(inputPath string, index int, config BatchConfig, targetFormat string, quality int) error {
-	img, err := imaging.Open(inputPath, imaging.AutoOrientation(true))
+	var img image.Image
+	var err error
+	if IsSVG(inputPath) {
+		img, err = DecodeSVG(inputPath, 0, 0)
+	} else {
+		img, err = imaging.Open(inputPath, imaging.AutoOrientation(true))
+	}
 	if err != nil {
 		if globalMagickEngine.IsAvailable() {
 			outFilename := naming.FormatFilename(config.NamingPattern, naming.Options{
@@ -224,6 +230,8 @@ func (bp *BatchProcessor) processSingleFile(inputPath string, index int, config 
 			saveErr = webp.Encode(f, processed, &webp.Options{Quality: float32(quality)})
 			f.Close()
 		}
+	case ".svg":
+		saveErr = EncodeSVG(processed, outputPath)
 	default:
 		saveErr = imaging.Save(processed, outputPath)
 	}
