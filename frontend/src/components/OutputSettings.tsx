@@ -215,9 +215,9 @@ export const OutputSettings: React.FC = () => {
         {/* Destination Folder */}
         <div className="bg-muted/30 border border-border rounded-md p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <label className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+            <span className="font-semibold text-xs text-foreground flex items-center gap-1.5">
               <Folder className="w-3.5 h-3.5 text-foreground" /> Destination Folder
-            </label>
+            </span>
             <button
               onClick={handleSelectOutputDir}
               className="shadcn-btn-primary h-7 px-3 text-xs font-semibold"
@@ -233,9 +233,9 @@ export const OutputSettings: React.FC = () => {
         {/* Target Format Custom Selector */}
         <div className="bg-muted/30 border border-border rounded-md p-3 space-y-2.5">
           <div className="flex items-center justify-between">
-            <label className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+            <span className="font-semibold text-xs text-foreground flex items-center gap-1.5">
               <FileType className="w-3.5 h-3.5 text-foreground" /> Target Format
-            </label>
+            </span>
             <span className="px-2 py-0.5 rounded-full bg-muted text-[10px] font-mono font-medium text-muted-foreground border border-border/80">
               {ALL_EXTENDED_FORMATS.length}+ Formats
             </span>
@@ -279,10 +279,20 @@ export const OutputSettings: React.FC = () => {
                       return (
                         <div
                           key={fmt.id}
+                          role="button"
+                          tabIndex={0}
                           onClick={() => {
                             setTargetFormat(fmt.id);
                             setIsDropdownOpen(false);
                             setSearchQuery('');
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setTargetFormat(fmt.id);
+                              setIsDropdownOpen(false);
+                              setSearchQuery('');
+                            }
                           }}
                           className={`flex items-center justify-between p-2 rounded-md text-xs cursor-pointer transition-colors ${
                             isSelected
@@ -335,12 +345,13 @@ export const OutputSettings: React.FC = () => {
         {(targetFormat === 'jpg' || targetFormat === 'webp') && (
           <div className="bg-muted/30 border border-border rounded-md p-2.5 space-y-2">
             <div className="flex items-center justify-between">
-              <label className="font-semibold text-xs text-foreground">
+              <label htmlFor="out-quality" className="font-semibold text-xs text-foreground">
                 Quality ({quality}%)
               </label>
               <span className="text-xs font-mono text-foreground font-bold">{quality}%</span>
             </div>
             <input
+              id="out-quality"
               type="range"
               min="10"
               max="100"
@@ -354,11 +365,12 @@ export const OutputSettings: React.FC = () => {
 
         {/* Naming Pattern Builder */}
         <div className="bg-muted/30 border border-border rounded-md p-3 space-y-2.5">
-          <label className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+          <label htmlFor="out-naming" className="font-semibold text-xs text-foreground flex items-center gap-1.5">
             <Tag className="w-3.5 h-3.5 text-foreground" /> Filename Pattern
           </label>
 
           <input
+            id="out-naming"
             type="text"
             value={namingPattern}
             aria-label="Filename pattern"
@@ -388,7 +400,7 @@ export const OutputSettings: React.FC = () => {
         {/* Threads Slider */}
         <div className="bg-muted/30 border border-border rounded-md p-2.5 space-y-2">
           <div className="flex items-center justify-between">
-            <label className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+            <label htmlFor="out-workers" className="font-semibold text-xs text-foreground flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5 text-foreground" /> Parallel Worker Threads
             </label>
             <span className="px-2 py-0.5 rounded bg-primary text-primary-foreground font-mono text-xs font-bold">
@@ -396,6 +408,7 @@ export const OutputSettings: React.FC = () => {
             </span>
           </div>
           <input
+            id="out-workers"
             type="range"
             min="1"
             max="16"

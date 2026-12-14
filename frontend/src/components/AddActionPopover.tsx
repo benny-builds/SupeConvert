@@ -284,10 +284,11 @@ export const AddActionPopover: React.FC = () => {
                       </span>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="text-muted-foreground text-[10px] font-semibold block mb-1">
+                          <label htmlFor="add-resize-w" className="text-muted-foreground text-[10px] font-semibold block mb-1">
                             Width (px)
                           </label>
                           <input
+                            id="add-resize-w"
                             type="number"
                             min="1"
                             value={resizeW}
@@ -297,10 +298,11 @@ export const AddActionPopover: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="text-muted-foreground text-[10px] font-semibold block mb-1">
+                          <label htmlFor="add-resize-h" className="text-muted-foreground text-[10px] font-semibold block mb-1">
                             Height (px)
                           </label>
                           <input
+                            id="add-resize-h"
                             type="number"
                             min="1"
                             value={resizeH}
@@ -387,10 +389,11 @@ export const AddActionPopover: React.FC = () => {
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="text-muted-foreground text-[10px] font-semibold block mb-1">
+                          <label htmlFor="add-crop-w" className="text-muted-foreground text-[10px] font-semibold block mb-1">
                             Width (px)
                           </label>
                           <input
+                            id="add-crop-w"
                             type="number"
                             min="1"
                             value={cropW}
@@ -400,10 +403,11 @@ export const AddActionPopover: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="text-muted-foreground text-[10px] font-semibold block mb-1">
+                          <label htmlFor="add-crop-h" className="text-muted-foreground text-[10px] font-semibold block mb-1">
                             Height (px)
                           </label>
                           <input
+                            id="add-crop-h"
                             type="number"
                             min="1"
                             value={cropH}
@@ -417,10 +421,11 @@ export const AddActionPopover: React.FC = () => {
                       {!cropCenter && (
                         <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/60">
                           <div>
-                            <label className="text-muted-foreground text-[10px] font-semibold block mb-1">
+                            <label htmlFor="add-crop-x" className="text-muted-foreground text-[10px] font-semibold block mb-1">
                               Start X Offset
                             </label>
                             <input
+                              id="add-crop-x"
                               type="number"
                               min="0"
                               value={cropX}
@@ -430,10 +435,11 @@ export const AddActionPopover: React.FC = () => {
                             />
                           </div>
                           <div>
-                            <label className="text-muted-foreground text-[10px] font-semibold block mb-1">
+                            <label htmlFor="add-crop-y" className="text-muted-foreground text-[10px] font-semibold block mb-1">
                               Start Y Offset
                             </label>
                             <input
+                              id="add-crop-y"
                               type="number"
                               min="0"
                               value={cropY}
@@ -461,6 +467,7 @@ export const AddActionPopover: React.FC = () => {
                           readOnly
                           value={watermarkFile}
                           placeholder="Select PNG logo..."
+                        aria-label="Watermark image path"
                           className="flex-1 px-3 py-1.5 rounded-md bg-card border border-input font-mono text-[11px] text-foreground truncate"
                         />
                         <button
@@ -812,6 +819,7 @@ export const AddActionPopover: React.FC = () => {
                       type="text"
                       autoFocus
                       placeholder="Search features... (Resize, Rotate, Format)"
+                      aria-label="Search features"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       className="w-full bg-transparent text-foreground placeholder:text-muted-foreground outline-none text-xs font-medium"
@@ -875,7 +883,15 @@ export const AddActionPopover: React.FC = () => {
                     return (
                       <div
                         key={act.type}
+                        role="button"
+                        tabIndex={0}
                         onClick={() => setActiveType(act.type)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setActiveType(act.type);
+                          }
+                        }}
                         className="p-3 rounded-md border border-border/70 bg-card hover:bg-muted/50 hover:border-primary/50 transition-colors flex items-center justify-between cursor-pointer group shadow-2xs"
                       >
                         <div className="flex items-center gap-3 min-w-0">

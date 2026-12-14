@@ -197,12 +197,12 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           <span className="text-[11px] font-bold text-muted-foreground uppercase block">Target Dimensions</span>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
-                              <input type="number" min="1" value={width} aria-label="Width (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setWidth(n); }} className={inputCls} />
+                              <label htmlFor={`ac-w-${action.index}`} className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
+                              <input id={`ac-w-${action.index}`} type="number" min="1" value={width} aria-label="Width (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setWidth(n); }} className={inputCls} />
                             </div>
                             <div>
-                              <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
-                              <input type="number" min="1" value={height} aria-label="Height (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setHeight(n); }} className={inputCls} />
+                              <label htmlFor={`ac-h-${action.index}`} className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
+                              <input id={`ac-h-${action.index}`} type="number" min="1" value={height} aria-label="Height (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setHeight(n); }} className={inputCls} />
                             </div>
                           </div>
                           <label className="flex items-center gap-2.5 cursor-pointer pt-2 border-t border-border/60">
@@ -245,23 +245,23 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           </label>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
-                              <input type="number" min="1" value={cropW} aria-label="Crop width (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropW(n); }} className={inputCls} />
+                              <label htmlFor={`ac-cw-${action.index}`} className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
+                              <input id={`ac-cw-${action.index}`} type="number" min="1" value={cropW} aria-label="Crop width (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropW(n); }} className={inputCls} />
                             </div>
                             <div>
-                              <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
-                              <input type="number" min="1" value={cropH} aria-label="Crop height (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropH(n); }} className={inputCls} />
+                              <label htmlFor={`ac-ch-${action.index}`} className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
+                              <input id={`ac-ch-${action.index}`} type="number" min="1" value={cropH} aria-label="Crop height (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropH(n); }} className={inputCls} />
                             </div>
                           </div>
                           {!centerCrop && (
                             <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/60">
                               <div>
-                                <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Start X Offset</label>
-                                <input type="number" min="0" value={cropX} aria-label="Crop start X offset" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropX(n); }} className={inputCls} />
+                                <label htmlFor={`ac-cx-${action.index}`} className="text-muted-foreground text-[10px] font-semibold block mb-1">Start X Offset</label>
+                                <input id={`ac-cx-${action.index}`} type="number" min="0" value={cropX} aria-label="Crop start X offset" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropX(n); }} className={inputCls} />
                               </div>
                               <div>
-                                <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Start Y Offset</label>
-                                <input type="number" min="0" value={cropY} aria-label="Crop start Y offset" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropY(n); }} className={inputCls} />
+                                <label htmlFor={`ac-cy-${action.index}`} className="text-muted-foreground text-[10px] font-semibold block mb-1">Start Y Offset</label>
+                                <input id={`ac-cy-${action.index}`} type="number" min="0" value={cropY} aria-label="Crop start Y offset" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropY(n); }} className={inputCls} />
                               </div>
                             </div>
                           )}
@@ -274,7 +274,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                         <div className="p-3.5 rounded-md bg-muted/20 border border-border/70 space-y-3">
                           <span className="text-[11px] font-bold text-muted-foreground uppercase block">Watermark Image (PNG)</span>
                           <div className="flex gap-2">
-                            <input type="text" readOnly value={wmPath} placeholder="Select PNG logo..."
+                            <input type="text" readOnly value={wmPath} placeholder="Select PNG logo..." aria-label="Watermark image path"
                               className="flex-1 px-3 py-1.5 rounded-md bg-card border border-input font-mono text-[11px] text-foreground truncate" />
                             <button type="button" onClick={handleSelectWatermark}
                               className="px-3 py-1.5 bg-muted border border-border text-foreground font-semibold rounded-md text-xs hover:bg-muted/80 flex items-center gap-1.5 cursor-pointer shadow-2xs">

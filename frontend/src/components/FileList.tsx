@@ -292,7 +292,15 @@ export const FileList: React.FC = () => {
                 <div
                   key={filePath}
                   data-file-item="true"
+                  role="button"
+                  tabIndex={0}
                   onClick={(e) => handleFileClick(filePath, idx, e)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleFileClick(filePath, idx, e as unknown as React.MouseEvent);
+                    }
+                  }}
                   className={`p-1.5 rounded-md border flex flex-col justify-between cursor-pointer transition-colors ${
                     isSelected
                       ? 'bg-primary/15 border-primary ring-1 ring-primary shadow-xs'
@@ -342,7 +350,15 @@ export const FileList: React.FC = () => {
                 <div
                   key={filePath}
                   data-file-item="true"
+                  role="button"
+                  tabIndex={0}
                   onClick={(e) => handleFileClick(filePath, idx, e)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleFileClick(filePath, idx, e as unknown as React.MouseEvent);
+                    }
+                  }}
                   className={`p-2 rounded-md flex items-center justify-between cursor-pointer border transition-colors ${
                     isSelected
                       ? 'bg-primary/15 border-primary ring-1 ring-primary shadow-xs'

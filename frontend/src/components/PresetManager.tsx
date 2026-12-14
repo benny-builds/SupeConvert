@@ -36,7 +36,7 @@ export const PresetManager: React.FC = () => {
         {/* Save Current Pipeline Preset Card */}
         <div className="bg-muted/20 border border-border rounded-md p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <label className="font-semibold text-xs text-foreground flex items-center gap-1.5">
+            <label htmlFor="preset-name-input" className="font-semibold text-xs text-foreground flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-primary" /> Save Current Pipeline as Preset
             </label>
             <span className="text-xs font-mono text-muted-foreground">
@@ -46,8 +46,10 @@ export const PresetManager: React.FC = () => {
 
           <div className="flex gap-2">
             <input
+              id="preset-name-input"
               type="text"
               placeholder="e.g. Web Optimizer 1080p, Thumbnail Batch..."
+              aria-label="Preset name"
               value={presetName}
               onChange={(e) => setPresetName(e.target.value)}
               className="shadcn-input flex-1"
