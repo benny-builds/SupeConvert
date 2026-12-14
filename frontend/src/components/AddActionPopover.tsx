@@ -291,7 +291,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={resizeW}
-                            onChange={(e) => setResizeW(Number(e.target.value))}
+                            onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setResizeW(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                           />
                         </div>
@@ -303,7 +303,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={resizeH}
-                            onChange={(e) => setResizeH(Number(e.target.value))}
+                            onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setResizeH(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                           />
                         </div>
@@ -391,7 +391,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={cropW}
-                            onChange={(e) => setCropW(Number(e.target.value))}
+                            onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropW(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:outline-none"
                           />
                         </div>
@@ -403,7 +403,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={cropH}
-                            onChange={(e) => setCropH(Number(e.target.value))}
+                            onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropH(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:outline-none"
                           />
                         </div>
@@ -419,7 +419,7 @@ export const AddActionPopover: React.FC = () => {
                               type="number"
                               min="0"
                               value={cropX}
-                              onChange={(e) => setCropX(Number(e.target.value))}
+                              onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropX(n); }}
                               className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground"
                             />
                           </div>
@@ -431,7 +431,7 @@ export const AddActionPopover: React.FC = () => {
                               type="number"
                               min="0"
                               value={cropY}
-                              onChange={(e) => setCropY(Number(e.target.value))}
+                              onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropY(n); }}
                               className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground"
                             />
                           </div>

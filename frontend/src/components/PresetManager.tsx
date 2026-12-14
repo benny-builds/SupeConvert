@@ -8,7 +8,7 @@ export const PresetManager: React.FC = () => {
 
   useEffect(() => {
     refreshPresets();
-  }, []);
+  }, [refreshPresets]);
 
   const handleSave = async () => {
     if (!presetName.trim()) return;

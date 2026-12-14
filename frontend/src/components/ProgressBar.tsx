@@ -188,8 +188,8 @@ export const ProgressBar: React.FC = () => {
 
                 {showErrorsExpanded && (
                   <div className="p-3 border-t border-border/60 space-y-1.5 max-h-36 overflow-y-auto font-mono text-[11px] bg-background/50">
-                    {activeSummary.errors.map((err, idx) => (
-                      <div key={idx} className="p-2 rounded-md bg-card border border-border/70">
+                    {activeSummary.errors.map((err) => (
+                      <div key={`${err.file}-${err.error}`} className="p-2 rounded-md bg-card border border-border/70">
                         <p className="font-semibold text-foreground text-xs">{err.file.split(/[\\/]/).pop()}</p>
                         <p className="text-red-600 dark:text-red-400 text-[11px] mt-0.5 font-sans leading-normal">{err.error}</p>
                       </div>

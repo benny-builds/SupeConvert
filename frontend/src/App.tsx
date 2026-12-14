@@ -36,7 +36,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     refreshActions();
     refreshPresets();
-  }, []);
+  }, [refreshActions, refreshPresets]);
 
   const handleToggleMaximise = async () => {
     wailsBridge.windowToggleMaximise();

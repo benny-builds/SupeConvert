@@ -198,11 +198,11 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
-                              <input type="number" min="1" value={width} onChange={(e) => setWidth(Number(e.target.value))} className={inputCls} />
+                              <input type="number" min="1" value={width} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setWidth(n); }} className={inputCls} />
                             </div>
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
-                              <input type="number" min="1" value={height} onChange={(e) => setHeight(Number(e.target.value))} className={inputCls} />
+                              <input type="number" min="1" value={height} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setHeight(n); }} className={inputCls} />
                             </div>
                           </div>
                           <label className="flex items-center gap-2.5 cursor-pointer pt-2 border-t border-border/60">
@@ -246,22 +246,22 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
-                              <input type="number" min="1" value={cropW} onChange={(e) => setCropW(Number(e.target.value))} className={inputCls} />
+                              <input type="number" min="1" value={cropW} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropW(n); }} className={inputCls} />
                             </div>
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
-                              <input type="number" min="1" value={cropH} onChange={(e) => setCropH(Number(e.target.value))} className={inputCls} />
+                              <input type="number" min="1" value={cropH} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropH(n); }} className={inputCls} />
                             </div>
                           </div>
                           {!centerCrop && (
                             <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/60">
                               <div>
                                 <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Start X Offset</label>
-                                <input type="number" min="0" value={cropX} onChange={(e) => setCropX(Number(e.target.value))} className={inputCls} />
+                                <input type="number" min="0" value={cropX} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropX(n); }} className={inputCls} />
                               </div>
                               <div>
                                 <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Start Y Offset</label>
-                                <input type="number" min="0" value={cropY} onChange={(e) => setCropY(Number(e.target.value))} className={inputCls} />
+                                <input type="number" min="0" value={cropY} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropY(n); }} className={inputCls} />
                               </div>
                             </div>
                           )}

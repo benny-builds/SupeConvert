@@ -190,7 +190,7 @@ export const OutputSettings: React.FC = () => {
       <div className="flex items-center flex-wrap gap-1 font-mono text-xs text-foreground">
         <Folder className="w-3.5 h-3.5 text-foreground flex-shrink-0" />
         {parts.map((p, i) => (
-          <React.Fragment key={i}>
+          <React.Fragment key={parts.slice(0, i + 1).join('/')}>
             {i > 0 && <ChevronRight className="w-3 h-3 text-muted-foreground flex-shrink-0" />}
             <span className={`px-1.5 py-0.5 rounded ${i === parts.length - 1 ? 'bg-muted text-foreground font-semibold' : 'bg-muted text-muted-foreground'}`}>
               {p}
