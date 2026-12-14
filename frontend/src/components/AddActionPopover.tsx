@@ -291,6 +291,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={resizeW}
+                            aria-label="Resize width (px)"
                             onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setResizeW(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
                           />
@@ -303,6 +304,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={resizeH}
+                            aria-label="Resize height (px)"
                             onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setResizeH(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
                           />
@@ -361,6 +363,7 @@ export const AddActionPopover: React.FC = () => {
                         max="360"
                         step="5"
                         value={rotateDeg}
+                        aria-label="Custom rotation angle"
                         onChange={(e) => setRotateDeg(Number(e.target.value))}
                         className="w-full accent-primary cursor-pointer"
                       />
@@ -391,6 +394,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={cropW}
+                            aria-label="Crop width (px)"
                             onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropW(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:outline-none"
                           />
@@ -403,6 +407,7 @@ export const AddActionPopover: React.FC = () => {
                             type="number"
                             min="1"
                             value={cropH}
+                            aria-label="Crop height (px)"
                             onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropH(n); }}
                             className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:outline-none"
                           />
@@ -419,6 +424,7 @@ export const AddActionPopover: React.FC = () => {
                               type="number"
                               min="0"
                               value={cropX}
+                              aria-label="Crop start X offset"
                               onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropX(n); }}
                               className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground"
                             />
@@ -431,6 +437,7 @@ export const AddActionPopover: React.FC = () => {
                               type="number"
                               min="0"
                               value={cropY}
+                              aria-label="Crop start Y offset"
                               onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropY(n); }}
                               className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground"
                             />
@@ -559,6 +566,7 @@ export const AddActionPopover: React.FC = () => {
                           max="1.0"
                           step="0.05"
                           value={watermarkOp}
+                          aria-label="Watermark opacity"
                           onChange={(e) => setWatermarkOp(Number(e.target.value))}
                           className="w-full accent-primary cursor-pointer"
                         />
@@ -577,6 +585,7 @@ export const AddActionPopover: React.FC = () => {
                           max="1.0"
                           step="0.05"
                           value={watermarkScale}
+                          aria-label="Watermark size"
                           onChange={(e) => setWatermarkScale(Number(e.target.value))}
                           className="w-full accent-primary cursor-pointer"
                         />
@@ -640,6 +649,7 @@ export const AddActionPopover: React.FC = () => {
                             min="-100"
                             max="100"
                             value={bright}
+                            aria-label="Brightness"
                             onChange={(e) => setBright(Number(e.target.value))}
                             className="w-full accent-primary cursor-pointer"
                           />
@@ -655,6 +665,7 @@ export const AddActionPopover: React.FC = () => {
                             min="-100"
                             max="100"
                             value={cont}
+                            aria-label="Contrast"
                             onChange={(e) => setCont(Number(e.target.value))}
                             className="w-full accent-primary cursor-pointer"
                           />
@@ -670,6 +681,7 @@ export const AddActionPopover: React.FC = () => {
                             min="-100"
                             max="100"
                             value={sat}
+                            aria-label="Saturation"
                             onChange={(e) => setSat(Number(e.target.value))}
                             className="w-full accent-primary cursor-pointer"
                           />
@@ -742,6 +754,7 @@ export const AddActionPopover: React.FC = () => {
                         min="10"
                         max="100"
                         value={quality}
+                        aria-label="Compression quality"
                         onChange={(e) => setQuality(Number(e.target.value))}
                         className="w-full accent-primary cursor-pointer"
                       />
@@ -806,6 +819,7 @@ export const AddActionPopover: React.FC = () => {
                     {search && (
                       <button
                         onClick={() => setSearch('')}
+                        aria-label="Clear search"
                         className="text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5 text-foreground" />

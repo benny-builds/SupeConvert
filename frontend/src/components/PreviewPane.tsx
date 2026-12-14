@@ -255,7 +255,7 @@ export const PreviewPane: React.FC = () => {
                 <span className="font-semibold text-foreground flex items-center gap-1">
                   <Info className="w-3.5 h-3.5 text-foreground" /> EXIF Tags
                 </span>
-                <button onClick={() => setShowMetadata(false)} className="text-muted-foreground hover:text-foreground">
+                <button onClick={() => setShowMetadata(false)} aria-label="Close EXIF metadata" className="text-muted-foreground hover:text-foreground">
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>

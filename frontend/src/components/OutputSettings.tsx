@@ -345,6 +345,7 @@ export const OutputSettings: React.FC = () => {
               min="10"
               max="100"
               value={quality}
+              aria-label="Output quality percentage"
               onChange={(e) => setQuality(Number(e.target.value))}
               className="w-full accent-primary"
             />
@@ -360,6 +361,7 @@ export const OutputSettings: React.FC = () => {
           <input
             type="text"
             value={namingPattern}
+            aria-label="Filename pattern"
             onChange={(e) => setNamingPattern(e.target.value)}
             className="w-full px-2.5 py-1 rounded-md bg-background border border-input font-mono text-xs text-foreground"
           />
@@ -398,6 +400,7 @@ export const OutputSettings: React.FC = () => {
             min="1"
             max="16"
             value={workers}
+            aria-label="Parallel worker threads"
             onChange={(e) => setWorkers(Number(e.target.value))}
             className="w-full accent-primary"
           />

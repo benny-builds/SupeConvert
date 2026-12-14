@@ -182,7 +182,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                       <span className="font-bold text-xs text-foreground">{meta.label}</span>
                       <span className="text-[10px] text-muted-foreground font-mono">Step {action.index + 1}</span>
                     </div>
-                    <button type="button" onClick={() => setEditOpen(false)}
+                    <button type="button" onClick={() => setEditOpen(false)} aria-label="Close editor"
                       className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer">
                       <X className="w-4 h-4 text-foreground" />
                     </button>
@@ -198,11 +198,11 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
-                              <input type="number" min="1" value={width} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setWidth(n); }} className={inputCls} />
+                              <input type="number" min="1" value={width} aria-label="Width (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setWidth(n); }} className={inputCls} />
                             </div>
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
-                              <input type="number" min="1" value={height} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setHeight(n); }} className={inputCls} />
+                              <input type="number" min="1" value={height} aria-label="Height (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setHeight(n); }} className={inputCls} />
                             </div>
                           </div>
                           <label className="flex items-center gap-2.5 cursor-pointer pt-2 border-t border-border/60">
@@ -231,7 +231,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                             <span className="text-[11px] font-bold text-muted-foreground uppercase">Custom Angle</span>
                             <span className="font-mono text-xs font-bold text-foreground">{angle} deg</span>
                           </div>
-                          <input type="range" min="0" max="360" step="5" value={angle} onChange={(e) => setAngle(Number(e.target.value))} className="w-full cursor-pointer" />
+                          <input type="range" min="0" max="360" step="5" value={angle} aria-label="Custom rotation angle" onChange={(e) => setAngle(Number(e.target.value))} className="w-full cursor-pointer" />
                         </div>
                       </div>
                     )}
@@ -246,22 +246,22 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Width (px)</label>
-                              <input type="number" min="1" value={cropW} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropW(n); }} className={inputCls} />
+                              <input type="number" min="1" value={cropW} aria-label="Crop width (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropW(n); }} className={inputCls} />
                             </div>
                             <div>
                               <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Height (px)</label>
-                              <input type="number" min="1" value={cropH} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropH(n); }} className={inputCls} />
+                              <input type="number" min="1" value={cropH} aria-label="Crop height (px)" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropH(n); }} className={inputCls} />
                             </div>
                           </div>
                           {!centerCrop && (
                             <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/60">
                               <div>
                                 <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Start X Offset</label>
-                                <input type="number" min="0" value={cropX} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropX(n); }} className={inputCls} />
+                                <input type="number" min="0" value={cropX} aria-label="Crop start X offset" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropX(n); }} className={inputCls} />
                               </div>
                               <div>
                                 <label className="text-muted-foreground text-[10px] font-semibold block mb-1">Start Y Offset</label>
-                                <input type="number" min="0" value={cropY} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropY(n); }} className={inputCls} />
+                                <input type="number" min="0" value={cropY} aria-label="Crop start Y offset" onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setCropY(n); }} className={inputCls} />
                               </div>
                             </div>
                           )}
@@ -300,14 +300,14 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                               <span className="text-[11px] font-semibold text-muted-foreground">Watermark Opacity</span>
                               <span className="font-mono text-xs font-bold text-foreground">{Math.round(wmOp * 100)}%</span>
                             </div>
-                            <input type="range" min="0.1" max="1.0" step="0.05" value={wmOp} onChange={(e) => setWmOp(Number(e.target.value))} className="w-full cursor-pointer" />
+                            <input type="range" min="0.1" max="1.0" step="0.05" value={wmOp} aria-label="Watermark opacity" onChange={(e) => setWmOp(Number(e.target.value))} className="w-full cursor-pointer" />
                           </div>
                           <div className="pt-2 border-t border-border/60">
                             <div className="flex justify-between items-center mb-1">
                               <span className="text-[11px] font-semibold text-muted-foreground">Watermark Size</span>
                               <span className="font-mono text-xs font-bold text-foreground">{wmScale === 0 ? 'Original' : `${Math.round(wmScale * 100)}% of image width`}</span>
                             </div>
-                            <input type="range" min="0" max="1.0" step="0.05" value={wmScale} onChange={(e) => setWmScale(Number(e.target.value))} className="w-full cursor-pointer" />
+                            <input type="range" min="0" max="1.0" step="0.05" value={wmScale} aria-label="Watermark size" onChange={(e) => setWmScale(Number(e.target.value))} className="w-full cursor-pointer" />
                             <div className="grid grid-cols-4 gap-1 mt-1.5">
                               {[{ label: 'Original', val: 0 }, { label: '15%', val: 0.15 }, { label: '25%', val: 0.25 }, { label: '50%', val: 0.5 }].map((s) => (
                                 <button key={s.label} type="button" onClick={() => setWmScale(s.val)}
@@ -338,7 +338,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                                   <span className="text-foreground font-semibold">{label as string}</span>
                                   <span className="font-mono text-muted-foreground">{val as number}</span>
                                 </div>
-                                <input type="range" min="-100" max="100" value={val as number} onChange={(e) => (setter as (v: number) => void)(Number(e.target.value))} className="w-full cursor-pointer" />
+                                <input type="range" min="-100" max="100" value={val as number} aria-label={label as string} onChange={(e) => (setter as (v: number) => void)(Number(e.target.value))} className="w-full cursor-pointer" />
                               </div>
                             ))}
                           </div>
@@ -377,7 +377,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                             <span className="text-[11px] font-bold text-muted-foreground uppercase">Compression Quality</span>
                             <span className="font-mono text-xs font-bold text-foreground">{quality}%</span>
                           </div>
-                          <input type="range" min="10" max="100" value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full cursor-pointer" />
+                          <input type="range" min="10" max="100" value={quality} aria-label="Compression quality" onChange={(e) => setQuality(Number(e.target.value))} className="w-full cursor-pointer" />
                           <div className="grid grid-cols-3 gap-1.5">
                             {[{ label: 'Web Fast (75%)', val: 75 }, { label: 'High (85%)', val: 85 }, { label: 'Max (100%)', val: 100 }].map((q) => (
                               <button key={q.label} type="button" onClick={() => setQuality(q.val)}
@@ -412,15 +412,15 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
               title={isDisabled ? 'Enable step' : 'Disable step'}>
               {isDisabled ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             </button>
-            <button disabled={isFirst} onClick={() => reorderActions(action.index, action.index - 1)}
+            <button disabled={isFirst} onClick={() => reorderActions(action.index, action.index - 1)} aria-label="Move step up"
               className="p-1 rounded text-muted-foreground hover:text-foreground disabled:opacity-20">
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
-            <button disabled={isLast} onClick={() => reorderActions(action.index, action.index + 1)}
+            <button disabled={isLast} onClick={() => reorderActions(action.index, action.index + 1)} aria-label="Move step down"
               className="p-1 rounded text-muted-foreground hover:text-foreground disabled:opacity-20">
               <ArrowDown className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => removeAction(action.index)}
+            <button onClick={() => removeAction(action.index)} aria-label="Remove step"
               className="p-1 rounded text-muted-foreground hover:text-destructive">
               <Trash2 className="w-3.5 h-3.5" />
             </button>

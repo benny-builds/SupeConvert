@@ -121,6 +121,7 @@ export const ProgressBar: React.FC = () => {
                 onClick={() => {
                   clearCompletionSummary();
                 }}
+                aria-label="Dismiss completion summary"
                 className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
               >
                 <X className="w-4 h-4" />

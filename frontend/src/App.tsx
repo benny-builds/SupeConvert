@@ -82,7 +82,12 @@ export const App: React.FC = () => {
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && toggleTheme()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleTheme();
+              }
+            }}
           >
             <div
               className={`flex items-center justify-center w-5 h-5 rounded transition-colors duration-300 ${
