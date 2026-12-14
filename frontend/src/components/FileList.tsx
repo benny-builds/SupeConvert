@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FileGridItem, FileListItem } from './FileListItems';
 import { useAppStore } from '../store/useAppStore';
 import { wailsBridge } from '../services/wails';
 import {
@@ -250,6 +251,8 @@ export const FileList: React.FC = () => {
 
       {/* Body Dropzone / File List */}
       <div
+        role="region"
+        aria-label="File dropzone"
         className={`flex-1 min-h-0 overflow-y-auto p-2 transition-colors ${
           isDragging ? 'bg-primary/10 border-2 border-dashed border-primary' : ''
         }`}
@@ -284,57 +287,19 @@ export const FileList: React.FC = () => {
           <div className="grid grid-cols-2 gap-2">
             {(() => {
               const selectedSet = new Set(selectedFiles);
-              return files.map((filePath, idx) => {
-                const isSelected = selectedSet.has(filePath);
-              const fileName = filePath.split(/[\\/]/).pop();
-
-              return (
-                <div
+              return files.map((filePath, idx) => (
+                <FileGridItem
                   key={filePath}
-                  data-file-item="true"
-                  role="button"
-                  tabIndex={0}
-                  onClick={(e) => handleFileClick(filePath, idx, e)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleFileClick(filePath, idx, e as unknown as React.MouseEvent);
-                    }
-                  }}
-                  className={`p-1.5 rounded-md border flex flex-col justify-between cursor-pointer transition-colors ${
-                    isSelected
-                      ? 'bg-primary/15 border-primary ring-1 ring-primary shadow-xs'
-                      : 'bg-card border-border hover:bg-muted/50'
-                  }`}
-                >
-                  {/* Thumbnail Image Preview */}
-                  <div className="h-28 w-full bg-background rounded-md mb-1.5 overflow-hidden border border-border relative group">
-                    <FileThumbnail filePath={filePath} />
-                    <span className="absolute top-1 left-1 px-1.5 py-0.5 text-[9px] font-mono font-bold bg-card/90 border border-border rounded text-foreground shadow-xs">
-                      #{idx + 1}
-                    </span>
-                  </div>
-
-                  {/* Title & Actions */}
-                  <p className="text-[11px] font-semibold text-foreground truncate mb-1.5 px-0.5" title={fileName}>
-                    {fileName}
-                  </p>
-                  <div className="flex items-center justify-between gap-1 pt-1 border-t border-border/50">
-                    {renderStatusBadge(filePath)}
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeFile(filePath);
-                      }}
-                      className="p-1 rounded-md bg-muted border border-border/80 text-muted-foreground hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors shadow-xs"
-                      title="Remove file"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-              );
-              });
+                  filePath={filePath}
+                  fileName={filePath.split(/[\\/]/).pop()}
+                  idx={idx}
+                  isSelected={selectedSet.has(filePath)}
+                  statusBadge={renderStatusBadge(filePath)}
+                  thumbnail={<FileThumbnail filePath={filePath} />}
+                  onSelect={handleFileClick}
+                  onRemove={removeFile}
+                />
+              ));
             })()}
           </div>
         ) : (
@@ -342,59 +307,19 @@ export const FileList: React.FC = () => {
           <div className="space-y-1">
             {(() => {
               const selectedSet = new Set(selectedFiles);
-              return files.map((filePath, idx) => {
-                const isSelected = selectedSet.has(filePath);
-              const fileName = filePath.split(/[\\/]/).pop();
-
-              return (
-                <div
+              return files.map((filePath, idx) => (
+                <FileListItem
                   key={filePath}
-                  data-file-item="true"
-                  role="button"
-                  tabIndex={0}
-                  onClick={(e) => handleFileClick(filePath, idx, e)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleFileClick(filePath, idx, e as unknown as React.MouseEvent);
-                    }
-                  }}
-                  className={`p-2 rounded-md flex items-center justify-between cursor-pointer border transition-colors ${
-                    isSelected
-                      ? 'bg-primary/15 border-primary ring-1 ring-primary shadow-xs'
-                      : 'bg-card border-border hover:bg-muted/50'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 min-w-0 flex-1 pr-2">
-                    <span className="text-[10px] font-mono text-muted-foreground w-4 text-right flex-shrink-0 font-semibold">
-                      {idx + 1}
-                    </span>
-                    <div className="w-7 h-7 rounded border border-border overflow-hidden flex-shrink-0 bg-background">
-                      <FileThumbnail filePath={filePath} />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className={`text-xs truncate ${isSelected ? 'font-bold text-foreground' : 'font-medium text-foreground'}`}>
-                        {fileName}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 flex-shrink-0">
-                    {renderStatusBadge(filePath)}
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeFile(filePath);
-                      }}
-                      className="p-1 rounded-md bg-muted border border-border/80 text-muted-foreground hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors shadow-xs"
-                      title="Remove file"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              );
-              });
+                  filePath={filePath}
+                  fileName={filePath.split(/[\\/]/).pop()}
+                  idx={idx}
+                  isSelected={selectedSet.has(filePath)}
+                  statusBadge={renderStatusBadge(filePath)}
+                  thumbnail={<FileThumbnail filePath={filePath} />}
+                  onSelect={handleFileClick}
+                  onRemove={removeFile}
+                />
+              ));
             })()}
           </div>
         )}

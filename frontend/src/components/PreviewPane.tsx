@@ -141,6 +141,8 @@ export const PreviewPane: React.FC = () => {
       <div className="w-full h-full relative overflow-hidden flex items-center justify-center">
         <div
           ref={refCallback}
+          role="region"
+          aria-label="Image comparison preview"
           onMouseDown={handleMouseDown}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
