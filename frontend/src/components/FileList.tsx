@@ -282,8 +282,10 @@ export const FileList: React.FC = () => {
         ) : viewMode === 'grid' ? (
           /* 2 Images Per Row Grid View */
           <div className="grid grid-cols-2 gap-2">
-            {files.map((filePath, idx) => {
-              const isSelected = selectedFiles.includes(filePath);
+            {(() => {
+              const selectedSet = new Set(selectedFiles);
+              return files.map((filePath, idx) => {
+                const isSelected = selectedSet.has(filePath);
               const fileName = filePath.split(/[\\/]/).pop();
 
               return (
@@ -324,13 +326,16 @@ export const FileList: React.FC = () => {
                   </div>
                 </div>
               );
-            })}
+              });
+            })()}
           </div>
         ) : (
           /* List View */
           <div className="space-y-1">
-            {files.map((filePath, idx) => {
-              const isSelected = selectedFiles.includes(filePath);
+            {(() => {
+              const selectedSet = new Set(selectedFiles);
+              return files.map((filePath, idx) => {
+                const isSelected = selectedSet.has(filePath);
               const fileName = filePath.split(/[\\/]/).pop();
 
               return (
@@ -373,7 +378,8 @@ export const FileList: React.FC = () => {
                   </div>
                 </div>
               );
-            })}
+              });
+            })()}
           </div>
         )}
       </div>
