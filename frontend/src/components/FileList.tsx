@@ -291,7 +291,7 @@ export const FileList: React.FC = () => {
                   key={filePath}
                   data-file-item="true"
                   onClick={(e) => handleFileClick(filePath, idx, e)}
-                  className={`p-1.5 rounded-md border flex flex-col justify-between cursor-pointer transition-all ${
+                  className={`p-1.5 rounded-md border flex flex-col justify-between cursor-pointer transition-colors ${
                     isSelected
                       ? 'bg-primary/15 border-primary ring-1 ring-primary shadow-xs'
                       : 'bg-card border-border hover:bg-muted/50'
@@ -316,7 +316,7 @@ export const FileList: React.FC = () => {
                         e.stopPropagation();
                         removeFile(filePath);
                       }}
-                      className="p-1 rounded-md bg-muted border border-border/80 text-muted-foreground hover:bg-red-600 hover:text-white hover:border-red-600 transition-all shadow-xs"
+                      className="p-1 rounded-md bg-muted border border-border/80 text-muted-foreground hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors shadow-xs"
                       title="Remove file"
                     >
                       <X className="w-3 h-3" />
@@ -365,7 +365,7 @@ export const FileList: React.FC = () => {
                         e.stopPropagation();
                         removeFile(filePath);
                       }}
-                      className="p-1 rounded-md bg-muted border border-border/80 text-muted-foreground hover:bg-red-600 hover:text-white hover:border-red-600 transition-all shadow-xs"
+                      className="p-1 rounded-md bg-muted border border-border/80 text-muted-foreground hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors shadow-xs"
                       title="Remove file"
                     >
                       <X className="w-3.5 h-3.5" />

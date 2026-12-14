@@ -317,7 +317,7 @@ export const OutputSettings: React.FC = () => {
                   key={fmt.id}
                   type="button"
                   onClick={() => setTargetFormat(fmt.id)}
-                  className={`py-1.5 px-1 rounded-md border text-center transition-all cursor-pointer ${
+                  className={`py-1.5 px-1 rounded-md border text-center transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
                       : 'bg-background border-border hover:bg-muted text-muted-foreground hover:text-foreground font-medium'

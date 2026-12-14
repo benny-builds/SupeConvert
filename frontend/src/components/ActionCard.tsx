@@ -145,12 +145,12 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
     setEditOpen(false);
   };
 
-  const inputCls = 'w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all';
-  const btnPos = (v: string) => `py-2 px-3 rounded-md border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${wmPos === v ? 'bg-primary text-primary-foreground border-primary shadow-xs' : 'bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted'}`;
+  const inputCls = 'w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors';
+  const btnPos = (v: string) => `py-2 px-3 rounded-md border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${wmPos === v ? 'bg-primary text-primary-foreground border-primary shadow-xs' : 'bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted'}`;
 
   return (
     <div className="relative">
-      <div className={`rounded-md border transition-all ${isDisabled ? 'bg-muted/40 border-border opacity-50 grayscale' : 'bg-card border-border hover:bg-muted/30'}`}>
+      <div className={`rounded-md border transition-colors ${isDisabled ? 'bg-muted/40 border-border opacity-50 grayscale' : 'bg-card border-border hover:bg-muted/30'}`}>
         <div className="p-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             <span className="text-muted-foreground cursor-grab p-0.5"><GripVertical className="w-3.5 h-3.5" /></span>
@@ -220,7 +220,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           <div className="grid grid-cols-3 gap-2">
                             {[90, 180, 270].map((d) => (
                               <button key={d} type="button" onClick={() => setAngle(d)}
-                                className={`py-2 rounded-md border font-mono text-xs font-bold transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${angle === d ? 'bg-primary text-primary-foreground border-primary shadow-xs' : 'bg-card border-input text-muted-foreground hover:text-foreground'}`}>
+                                className={`py-2 rounded-md border font-mono text-xs font-bold transition-colors cursor-pointer flex flex-col items-center justify-center gap-1 ${angle === d ? 'bg-primary text-primary-foreground border-primary shadow-xs' : 'bg-card border-input text-muted-foreground hover:text-foreground'}`}>
                                 <RotateCw className="w-4 h-4" /><span>{d} deg</span>
                               </button>
                             ))}
@@ -311,7 +311,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                             <div className="grid grid-cols-4 gap-1 mt-1.5">
                               {[{ label: 'Original', val: 0 }, { label: '15%', val: 0.15 }, { label: '25%', val: 0.25 }, { label: '50%', val: 0.5 }].map((s) => (
                                 <button key={s.label} type="button" onClick={() => setWmScale(s.val)}
-                                  className={`py-1 rounded-md text-[10px] font-semibold cursor-pointer transition-all border ${wmScale === s.val ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-border text-muted-foreground hover:text-foreground'}`}>
+                                  className={`py-1 rounded-md text-[10px] font-semibold cursor-pointer transition-colors border ${wmScale === s.val ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-border text-muted-foreground hover:text-foreground'}`}>
                                   {s.label}
                                 </button>
                               ))}
@@ -366,7 +366,7 @@ export const ActionCard: React.FC<ActionCardProps> = ({ action, isFirst, isLast 
                           <div className="grid grid-cols-3 gap-2">
                             {['jpg', 'png', 'webp', 'bmp', 'gif', 'tiff'].map((fmt) => (
                               <button key={fmt} type="button" onClick={() => setFormat(fmt)}
-                                className={`py-1.5 rounded-md text-xs font-mono font-bold transition-all uppercase cursor-pointer ${format === fmt ? 'bg-primary text-primary-foreground border-primary shadow-xs' : 'bg-card border border-input text-muted-foreground hover:text-foreground'}`}>
+                                className={`py-1.5 rounded-md text-xs font-mono font-bold transition-colors uppercase cursor-pointer ${format === fmt ? 'bg-primary text-primary-foreground border-primary shadow-xs' : 'bg-card border border-input text-muted-foreground hover:text-foreground'}`}>
                                 .{fmt}
                               </button>
                             ))}

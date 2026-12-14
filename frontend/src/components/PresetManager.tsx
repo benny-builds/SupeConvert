@@ -77,7 +77,7 @@ export const PresetManager: React.FC = () => {
               {presets.map((preset) => (
                 <div
                   key={preset.path}
-                  className="p-3.5 rounded-md bg-muted/20 border border-border hover:border-primary/40 flex items-center justify-between transition-all"
+                  className="p-3.5 rounded-md bg-muted/20 border border-border hover:border-primary/40 flex items-center justify-between transition-colors"
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
                     <FileJson className="w-5 h-5 text-primary flex-shrink-0" />

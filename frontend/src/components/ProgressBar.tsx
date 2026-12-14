@@ -156,17 +156,17 @@ export const ProgressBar: React.FC = () => {
                 {hasFailed && activeSummary ? (
                   <>
                     <div
-                      className="h-full bg-primary transition-all duration-300"
+                      className="h-full bg-primary transition-[width] duration-300"
                       style={{ width: `${(activeSummary.success / activeSummary.total) * 100}%` }}
                     />
                     <div
-                      className="h-full bg-red-600 dark:bg-red-500 transition-all duration-300"
+                      className="h-full bg-red-600 dark:bg-red-500 transition-[width] duration-300"
                       style={{ width: `${(activeSummary.failed / activeSummary.total) * 100}%` }}
                     />
                   </>
                 ) : (
                   <div
-                    className="h-full bg-primary rounded-full transition-all duration-300"
+                    className="h-full bg-primary rounded-full transition-[width] duration-300"
                     style={{ width: `${percentage}%` }}
                   />
                 )}

@@ -78,14 +78,14 @@ export const App: React.FC = () => {
           {/* Theme Switcher Toggle */}
           <div
             onClick={toggleTheme}
-            className="flex items-center p-0.5 rounded-md bg-muted/80 border border-border cursor-pointer select-none transition-all duration-300 hover:bg-muted"
+            className="flex items-center p-0.5 rounded-md bg-muted/80 border border-border cursor-pointer select-none transition-colors duration-300 hover:bg-muted"
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === 'Enter' && toggleTheme()}
           >
             <div
-              className={`flex items-center justify-center w-5 h-5 rounded transition-all duration-300 ${
+              className={`flex items-center justify-center w-5 h-5 rounded transition-colors duration-300 ${
                 theme === 'light'
                   ? 'bg-card text-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -94,7 +94,7 @@ export const App: React.FC = () => {
               <Sun className="w-3 h-3" />
             </div>
             <div
-              className={`flex items-center justify-center w-5 h-5 rounded transition-all duration-300 ${
+              className={`flex items-center justify-center w-5 h-5 rounded transition-colors duration-300 ${
                 theme === 'dark'
                   ? 'bg-card text-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'

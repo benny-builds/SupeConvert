@@ -292,7 +292,7 @@ export const AddActionPopover: React.FC = () => {
                             min="1"
                             value={resizeW}
                             onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setResizeW(n); }}
-                            className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                            className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
                           />
                         </div>
                         <div>
@@ -304,7 +304,7 @@ export const AddActionPopover: React.FC = () => {
                             min="1"
                             value={resizeH}
                             onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (Number.isFinite(n)) setResizeH(n); }}
-                            className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                            className="w-full px-3 py-1.5 rounded-md bg-card border border-input font-mono text-xs text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
                           />
                         </div>
                       </div>
@@ -335,7 +335,7 @@ export const AddActionPopover: React.FC = () => {
                             key={d}
                             type="button"
                             onClick={() => setRotateDeg(d)}
-                            className={`py-2 rounded-md border font-mono text-xs font-bold transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+                            className={`py-2 rounded-md border font-mono text-xs font-bold transition-colors cursor-pointer flex flex-col items-center justify-center gap-1 ${
                               rotateDeg === d
                                 ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                                 : 'bg-card border-input text-muted-foreground hover:text-foreground hover:border-border'
@@ -478,7 +478,7 @@ export const AddActionPopover: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setWatermarkPos('top_left')}
-                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                               watermarkPos === 'top_left'
                                 ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                                 : 'bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -491,7 +491,7 @@ export const AddActionPopover: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setWatermarkPos('top_right')}
-                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                               watermarkPos === 'top_right'
                                 ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                                 : 'bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -506,7 +506,7 @@ export const AddActionPopover: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setWatermarkPos('center')}
-                          className={`w-full py-2 px-3 rounded-md border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                          className={`w-full py-2 px-3 rounded-md border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                             watermarkPos === 'center'
                               ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                               : 'bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -521,7 +521,7 @@ export const AddActionPopover: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setWatermarkPos('bottom_left')}
-                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                               watermarkPos === 'bottom_left'
                                 ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                                 : 'bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -534,7 +534,7 @@ export const AddActionPopover: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setWatermarkPos('bottom_right')}
-                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                            className={`py-2 px-3 rounded-md border text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                               watermarkPos === 'bottom_right'
                                 ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                                 : 'bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -591,7 +591,7 @@ export const AddActionPopover: React.FC = () => {
                               key={s.label}
                               type="button"
                               onClick={() => setWatermarkScale(s.val)}
-                              className={`py-1 rounded-md text-[10px] font-semibold cursor-pointer transition-all border ${
+                              className={`py-1 rounded-md text-[10px] font-semibold cursor-pointer transition-colors border ${
                                 watermarkScale === s.val
                                   ? 'bg-primary text-primary-foreground border-primary'
                                   : 'bg-card border-border text-muted-foreground hover:text-foreground'
@@ -718,7 +718,7 @@ export const AddActionPopover: React.FC = () => {
                             key={fmt}
                             type="button"
                             onClick={() => setFormat(fmt)}
-                            className={`py-1.5 rounded-md text-xs font-mono font-bold transition-all uppercase cursor-pointer ${
+                            className={`py-1.5 rounded-md text-xs font-mono font-bold transition-colors uppercase cursor-pointer ${
                               format === fmt
                                 ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                                 : 'bg-card border border-input text-muted-foreground hover:text-foreground'
@@ -793,7 +793,7 @@ export const AddActionPopover: React.FC = () => {
               {/* Searchbar & Header */}
               <div className="p-3.5 bg-muted/40 border-b border-border space-y-2.5 flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-md bg-background border border-input focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all shadow-2xs">
+                  <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-md bg-background border border-input focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors shadow-2xs">
                     <Search className="w-4 h-4 text-foreground flex-shrink-0" />
                     <input
                       type="text"
@@ -834,7 +834,7 @@ export const AddActionPopover: React.FC = () => {
                     <button
                       key={cat.id}
                       onClick={() => setSelectedCategory(cat.id as any)}
-                      className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer shadow-2xs ${
+                      className={`px-3 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer shadow-2xs ${
                         selectedCategory === cat.id
                           ? 'bg-primary text-primary-foreground'
                           : 'bg-background hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
@@ -862,10 +862,10 @@ export const AddActionPopover: React.FC = () => {
                       <div
                         key={act.type}
                         onClick={() => setActiveType(act.type)}
-                        className="p-3 rounded-md border border-border/70 bg-card hover:bg-muted/50 hover:border-primary/50 transition-all flex items-center justify-between cursor-pointer group shadow-2xs"
+                        className="p-3 rounded-md border border-border/70 bg-card hover:bg-muted/50 hover:border-primary/50 transition-colors flex items-center justify-between cursor-pointer group shadow-2xs"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-md bg-muted border border-border flex items-center justify-center text-foreground flex-shrink-0 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all shadow-2xs">
+                          <div className="w-9 h-9 rounded-md bg-muted border border-border flex items-center justify-center text-foreground flex-shrink-0 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-colors shadow-2xs">
                             <Icon className="w-4 h-4 stroke-[2]" />
                           </div>
                           <div className="min-w-0">
@@ -881,7 +881,7 @@ export const AddActionPopover: React.FC = () => {
                           </div>
                         </div>
 
-                        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-all flex-shrink-0 ml-2" />
+                        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-colors flex-shrink-0 ml-2" />
                       </div>
                     );
                   })
